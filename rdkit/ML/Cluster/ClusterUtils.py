@@ -176,6 +176,8 @@ def SplitIntoNClusters(cluster, n, breadthFirst=True):
       - a list of sub clusters
 
   """
+  if n < 1:
+    raise ValueError('The requested number of clusters must be positive')
   if breadthFirst:
     return _BreadthFirstSplit(cluster, n)
   else:
